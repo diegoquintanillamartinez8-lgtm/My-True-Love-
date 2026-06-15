@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Diego ❤️ Hazel - Our Universe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* --- BASE BACKGROUND DE ALTO IMPACTO --- */
+body {
+margin: 0;
+overflow: hidden;
+font-family: 'Poppins', sans-serif;
+background: #03000a;
+height: 100vh;
+color: #f5f5f5;
+user-select: none;
+}
+
+/* Lienzo de la nebulosa fluida y el gran corazón de estrellas */
+#cosmicCanvas {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+z-index: 1;
+pointer-events: none;
+}
+
+/* Guirnaldas superiores estilo cómic */
+.heart-garland {
+position: fixed;
+top: 0; left: 0; width: 100%;
+height: 60px;
+background: radial-gradient(circle at 20% -20px, #ff2e88 12px, transparent 13px),
+            radial-gradient(circle at 40% -20px, #00ffff 15px, transparent 16px),
+            radial-gradient(circle at 60% -20px, #ff79c6 14px, transparent 15px),
+            radial-gradient(circle at 80% -20px, #fc00ff 18px, transparent 19px);
+z-index: 8;
+opacity: 0.7;
+transition: opacity 1s;
+}
+
+/* Lluvia masiva de iconos de colores */
+.floating-element {
+position: absolute;
+z-index: 3;
+pointer-events: none;
+animation: floatUp var(--duration) linear infinite;
+}
+@keyframes floatUp {
+0% { transform: translateY(105vh) rotate(0deg) scale(0.5); opacity: 0; }
+10% { opacity: 1; }
+90% { opacity: 1; }
+100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+/* --- INTERACTIVE STORYBOOK BOXES --- */
+.story-container {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 90%;
+max-width: 520px;
+z-index: 10;
+display: flex;
+justify-content: center;
+align-items: center;
+transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.card {
+background: rgba(255, 255, 255, 0.96);
+color: #333333;
+padding: 35px;
+border-radius: 30px;
+box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(255, 46, 136, 0.5);
+border: 4px solid #ff79c6;
+text-align: center;
+display: none; 
+animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+position: relative;
+backdrop-filter: blur(5px);
+}
+
+@keyframes popIn {
+from { transform: scale(0.7) translateY(30px); opacity: 0; }
+to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.card.active { display: block; }
+.card h1 { font-family: 'Great Vibes', cursive; font-size: 55px; color: #ff2e88; margin: 0 0 10px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+.card p { font-size: 18px; color: #444444; line-height: 1.6; font-weight: 400; }
+
+.card-illustration {
+font-size: 75px;
+margin: 15px 0;
+animation: bounceCute 1.8s infinite alternate ease-in-out;
+filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+}
+@keyframes bounceCute {
+0% { transform: translateY(0) scale(1) rotate(-2deg); }
+100% { transform: translateY(-12px) scale(1.08) rotate(2deg); }
+}
+
+.next-btn {
+background: linear-gradient(135deg, #ff2e88 0%, #fc00ff 100%);
+color: white;
+border: none;
+padding: 12px 35px;
+font-size: 16px;
+border-radius: 25px;
+cursor: pointer;
+font-weight: 600;
+font-family: 'Poppins', sans-serif;
+margin-top: 15px;
+transition: transform 0.2s, box-shadow 0.2s;
+box-shadow: 0 5px 20px rgba(255, 46, 136, 0.5);
+}
+.next-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(255, 46, 136, 0.7); }
+
+.btn-group { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+.decision-btn { padding: 14px 35px; border: none; border-radius: 25px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; font-family: 'Poppins', sans-serif; }
+#yes { background: linear-gradient(135deg, #00dbde 0%, #fc00ff 100%); color: white; box-shadow: 0 5px 20px rgba(252, 0, 255, 0.5); }
+#no { background: #e0e0e0; color: #555; }
+
+/* --- ESCENARIO DE CELEBRACIÓN MEGA SORPRESA --- */
+#universe-portal {
+position: fixed;
+top: 0; left: 0; width: 100vw; height: 100vh;
+z-index: 20;
+display: none;
+pointer-events: none;
+}
+
+/* Tarjetas flotantes que orbitan en el espacio */
+.love-nebula-card {
+position: absolute;
+background: rgba(255, 255, 255, 0.94);
+border: 3px solid #00ffff;
+padding: 15px 25px;
+border-radius: 25px;
+color: #222;
+font-weight: 600;
+font-size: 16px;
+box-shadow: 0 15px 40px rgba(0, 219, 222, 0.4), 0 0 20px rgba(255,255,255,0.8);
+text-align: center;
+pointer-events: auto;
+transform: translate(-50%, -50%) scale(0);
+animation: spiralOut 2.2s cubic-bezier(0.12, 0.84, 0.32, 1) forwards, floatOrbit 5s ease-in-out infinite alternate 2.2s;
+max-width: 220px;
+}
+
+@keyframes spiralOut {
+0% { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+100% { left: var(--target-x); top: var(--target-y); transform: translate(-50%, -50%) scale(1) rotate(var(--target-rot)); opacity: 1; }
+}
+@keyframes floatOrbit {
+0% { transform: translate(-50%, -54%) scale(1) rotate(var(--target-rot)); }
+100% { transform: translate(-50%, -46%) scale(1.05) rotate(calc(var(--target-rot) + 5deg)); }
+}
+
+/* Gran Cuadro de Victoria Central */
+.victory-centerpiece {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%) scale(0);
+background: linear-gradient(145deg, #ffffff 0%, #fff4fa 100%);
+border: 6px solid #ff2e88;
+padding: 45px;
+border-radius: 40px;
+box-shadow: 0 35px 80px rgba(0,0,0,0.9), 0 0 50px rgba(255, 46, 136, 0.6);
+text-align: center;
+width: 85%;
+max-width: 480px;
+color: #333;
+pointer-events: auto;
+animation: giantPop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.25) forwards 1s;
+z-index: 30;
+}
+@keyframes giantPop {
+from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.victory-centerpiece h1 { font-family: 'Great Vibes', cursive; font-size: 65px; color: #ff2e88; margin: 0 0 10px 0; }
+.victory-centerpiece p { font-size: 18px; line-height: 1.7; color: #444; }
+
+.music-btn {
+position: fixed;
+bottom: 25px; right: 25px;
+background: rgba(255, 46, 136, 0.4);
+color: #fff; border: 2px solid #ff2e88;
+padding: 10px 25px; border-radius: 20px;
+font-size: 14px; z-index: 100;
+cursor: pointer; backdrop-filter: blur(5px);
+font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<iframe id="bg-music" width="0" height="0"
+src="https://www.youtube.com/embed/rtOvBOTyX00?enablejsapi=1&autoplay=1&loop=1&playlist=rtOvBOTyX00"
+allow="autoplay; encrypted-media"
+style="position:absolute;left:-9999px;">
+</iframe>
+
+<button class="music-btn" id="musicTrigger">🎵 Cosmic Music</button>
+<div class="heart-garland"></div>
+
+<canvas id="cosmicCanvas"></canvas>
+
+<div class="story-container" id="mainStoryBox">
+    <div class="card active" id="card1">
+        <h1>Hello love!!! ❤️✨</h1>
+        <div class="card-illustration">🐻❤️🐼</div>
+        <p>I wanted to remind you how much you mean to me... Since the day you walked into my life, everything changed for the better, because with you everything is more beautiful, more special, and so much happier. 🌈</p>
+        <button class="next-btn" onclick="nextCard(2)">Read more... 💌</button>
+    </div>
+
+    <div class="card" id="card2">
+        <h1>You are my person... ☀️</h1>
+        <div class="card-illustration">🐱💝📦</div>
+        <p>You are that beautiful soul who manages to steal smiles from me in the most unexpected moments. You are the reason behind my deepest thoughts and my motivation every single day. 🥰</p>
+        <button class="next-btn" onclick="nextCard(3)">Keep reading... 💖</button>
+    </div>
+
+    <div class="card" id="card3">
+        <h1>In a split second...</h1>
+        <svg viewBox="0 0 100 80" width="120" height="100" style="margin: 10px auto; display: block;">
+            <path d="M20,60 Q30,20 50,20 Q70,20 80,60" fill="none" stroke="#333" stroke-width="4"/>
+            <circle cx="45" cy="35" r="3" fill="#333"/>
+            <circle cx="65" cy="35" r="3" fill="#333"/>
+            <path d="M48,45 Q55,50 62,45" fill="none" stroke="#333" stroke-width="3"/>
+            <path d="M30,55 Q55,45 60,55" fill="none" stroke="#333" stroke-width="3"/>
+            <path d="M54,52 A 5 5 0 0 1 64 52 A 5 5 0 0 1 74 52 Q 74 62 64 70 Q 54 62 54 52 z" fill="#ff2e88"/>
+        </svg>
+        <p>...I saw you and the rest of the world ceased to exist. Now, I just can't stop finding you in everything I do! You truly are my favorite corner in the entire universe. 🌌</p>
+        <button class="next-btn" onclick="nextCard(4)">And because of that... 🌹</button>
+    </div>
+
+    <div class="card" id="card4">
+        <p style="color:#ff2e88; font-weight:600; margin:0; letter-spacing: 1px;">January 16, 2025</p>
+        <p style="color:#00bfff; font-size:13px; font-weight:600; margin:0 0 15px 0; text-transform: uppercase; letter-spacing: 0.5px;">✨ The unforgettable day we first met ✨</p>
+        <h1>Hazel... 💖</h1>
+        <p>I want to be with you, support you, and make you happy always. I will be there whenever you need me. I love you and I will keep loving you until my last breath.</p>
+        <h2 style="color:#333; margin-top:15px;">Will you be my girlfriend? ❤️</h2>
+        <div class="btn-group">
+            <button class="decision-btn" id="yes">YES ❤️</button>
+            <button class="decision-btn" id="no">NO 😢</button>
+        </div>
+    </div>
+</div>
+
+<div id="universe-portal">
+    <div class="victory-centerpiece">
+        <div style="font-size: 55px; margin-bottom: 5px;">🧑‍🚀💝🎉</div>
+        <h1>You said YES ❤️</h1>
+        <p>
+            My love,<br><br>
+            You just made me the happiest man in the entire universe.<br><br>
+            I promise to love you with all my heart, support you in absolutely everything, and never ever let you feel alone.<br><br>
+            <strong>Forever yours,</strong><br>
+            Diego ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+const body = document.body;
+let iframe = document.getElementById("bg-music");
+let musicBtn = document.getElementById("musicTrigger");
+
+function playMusic() {
+    if(iframe) {
+        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+    }
+}
+document.body.addEventListener('click', playMusic, { once: true });
+
+/* Lluvia masiva de iconos flotantes de colores neón */
+const loveIcons = ['🌹', '❤️', '💌', '✨', '💖', '⭐', '🌈', '🌸'];
+let ambientInterval = setInterval(() => {
+    let el = document.createElement("div");
+    el.className = "floating-element";
+    el.innerHTML = loveIcons[Math.floor(Math.random() * loveIcons.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.setProperty('--duration', (Math.random() * 3 + 5) + "s");
+    el.style.fontSize = (Math.random() * 15 + 20) + "px";
+    body.appendChild(el);
+    setTimeout(() => el.remove(), 9000);
+}, 300);
+
+function nextCard(cardNumber) {
+    playMusic();
+    document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+    document.getElementById('card' + cardNumber).classList.add('active');
+}
+
+let no = document.getElementById("no");
+let yes = document.getElementById("yes");
+
+let noTexts = ["Why not? 🥺", "Try clicking again! ❤️", "Think about it, love 💕", "Pretty please... 🌹", "Are you sure? 😢", "Say YES! ✨❤️"];
+let textIndex = 0;
+
+no.onclick = () => {
+    no.innerHTML = noTexts[textIndex];
+    textIndex = (textIndex + 1) % noTexts.length;
+    let currentScale = parseFloat(yes.style.transform.replace('scale(', '').replace(')', '')) || 1;
+    yes.style.transform = `scale(${currentScale + 0.3})`;
+};
+
+// Controladores de animación cinematográfica para el Canvas
+let proposalAccepted = false;
+let implosionPhase = false;
+let explosionPhase = false;
+let heartScale = 1.0;
+let cosmicHue = 280; // Tono inicial púrpura/magenta
+
+yes.onclick = () => {
+    playMusic();
+    proposalAccepted = true;
+    implosionPhase = true; 
+    
+    document.querySelector('.heart-garland').style.opacity = '0';
+    musicBtn.style.display = 'none';
+    clearInterval(ambientInterval);
+
+    let mainBox = document.getElementById('mainStoryBox');
+    mainBox.style.transform = 'translate(-50%, -50%) scale(0)';
+    mainBox.style.opacity = '0';
+    setTimeout(() => mainBox.style.display = 'none', 1000);
+
+    // Activación de la Fase de Explosión
+    setTimeout(() => {
+        implosionPhase = false;
+        explosionPhase = true;
+        document.getElementById('universe-portal').style.display = 'block';
+        spawnNebulaMemories();
+    }, 800);
+};
+
+function spawnNebulaMemories() {
+    const portal = document.getElementById('universe-portal');
+    const memories = [
+        "Te Amo ❤️", "Amor de mi vida ✨", "Te quiero 💖", "My Universe 🪐",
+        "My Love 🥰", "Always Together 🌹", "My Favorite Place 🐻", "Perfect Date 💌"
+    ];
+
+    memories.forEach((text, index) => {
+        setTimeout(() => {
+            let item = document.createElement('div');
+            item.className = 'love-nebula-card';
+            item.innerHTML = text;
+
+            let angle = (index / memories.length) * Math.PI * 2;
+            let radiusX = window.innerWidth > 768 ? window.innerWidth * 0.33 : window.innerWidth * 0.38;
+            let radiusY = window.innerHeight * 0.33;
+
+            let targetX = window.innerWidth / 2 + Math.cos(angle) * radiusX;
+            let targetY = window.innerHeight / 2 + Math.sin(angle) * radiusY;
+            let randomRot = (Math.random() * 20 - 10) + "deg";
+
+            item.style.setProperty('--target-x', `${targetX}px`);
+            item.style.setProperty('--target-y', `${targetY}px`);
+            item.style.setProperty('--target-rot', randomRot);
+
+            portal.appendChild(item);
+        }, index * 150);
+    });
+}
+
+/* --- SUPER MOTOR GRÁFICO: NEBULOSA FLUIDA + GRAN CORAZÓN --- */
+const canvas = document.getElementById('cosmicCanvas');
+const ctx = canvas.getContext('2d');
+
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+});
+
+function getHeartPoint(t) {
+    return {
+        x: 16 * Math.pow(Math.sin(t), 3),
+        y: -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t))
+    };
+}
+
+// 1,200 estrellas para una densidad de color masiva
+const totalStars = 1200;
+const starsArray = [];
+
+for (let i = 0; i < totalStars; i++) {
+    let t = Math.random() * Math.PI * 2;
+    let heartPos = getHeartPoint(t);
+    let spread = Math.random() * 0.5 + 0.75; 
+    
+    starsArray.push({
+        t: t,
+        baseX: heartPos.x * spread,
+        baseY: heartPos.y * spread,
+        angle: Math.random() * Math.PI * 2,
+        orbitalSpeed: (Math.random() * 0.012) + 0.004,
+        pulseSpeed: (Math.random() * 0.07) + 0.03,
+        pulseOffset: Math.random() * 100,
+        size: Math.random() * 2.8 + 0.6,
+        // Colores hiper-variados desde el inicio (fucsias, rosas, cianes, magentas, dorados y blancos)
+        color: ['#ff007f', '#ff79c6', '#00ffff', '#ffffff', '#fc00ff', '#ffec8b'][Math.floor(Math.random() * 6)],
+        velocity: { x: 0, y: 0 },
+        isWhite: false
+    });
+}
+
+// Renderizador del Cosmos Completo
+function renderCosmos() {
+    // Si no ha explotado, dibujamos la gran nebulosa fluida de fondo multicolor
+    if (!explosionPhase) {
+        cosmicHue += 0.2; // El fondo cambia de color lentamente
+        let gradient = ctx.createRadialGradient(w/2, h/2, 10, w/2, h/2, Math.max(w, h) * 0.6);
+        gradient.addColorStop(0, `hsla(${cosmicHue}, 90%, 8%, 0.25)`);
+        gradient.addColorStop(0.5, `hsla(${cosmicHue - 40}, 85%, 4%, 0.15)`);
+        gradient.addColorStop(1, '#020006');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, w, h);
+    } else {
+        // Rastro de movimiento extremo para la explosión súper sorprendente
+        ctx.fillStyle = 'rgba(2, 0, 6, 0.12)';
+        ctx.fillRect(0, 0, w, h);
+    }
+
+    let currentScale = Math.min(w, h) * 0.022 * heartScale;
+
+    starsArray.forEach((p, i) => {
+        let finalX, finalY;
+        let alpha = Math.abs(Math.sin(Date.now() * p.pulseSpeed * 0.04 + p.pulseOffset));
+
+        if (!proposalAccepted) {
+            // INICIO IMPACTANTE: Gran corazón de estrellas girando y parpadeando
+            p.angle += p.orbitalSpeed;
+            let rotX = (p.baseX * Math.cos(p.angle * 0.05) - p.baseY * Math.sin(p.angle * 0.05)) * currentScale;
+            let rotY = (p.baseX * Math.sin(p.angle * 0.05) + p.baseY * Math.cos(p.angle * 0.05)) * currentScale;
+            finalX = w / 2 + rotX;
+            finalY = h / 2 + rotY;
+            
+            p.currentX = finalX;
+            p.currentY = finalY;
+
+        } else if (implosionPhase) {
+            // FASE 1: Colapso gravitacional ultrabrillante hacia el centro
+            p.isWhite = true;
+            heartScale -= 0.0015;
+            if(heartScale < 0.05) heartScale = 0.05;
+            
+            p.angle += p.orbitalSpeed * 4;
+            let rotX = (p.baseX * Math.cos(p.angle * 0.15) - p.baseY * Math.sin(p.angle * 0.15)) * currentScale;
+            let rotY = (p.baseX * Math.sin(p.angle * 0.15) + p.baseY * Math.cos(p.angle * 0.15)) * currentScale;
+            
+            finalX = w / 2 + rotX;
+            finalY = h / 2 + rotY;
+            p.currentX = finalX;
+            p.currentY = finalY;
+            alpha = 1.0;
+
+        } else if (explosionPhase) {
+            // FASE 2: Gran Big Bang Vectorial con velocidades masivas de colores
+            if (p.velocity.x === 0 && p.velocity.y === 0) {
+                let dx = p.currentX - (w / 2);
+                let dy = p.currentY - (h / 2);
+                let dist = Math.sqrt(dx * dx + dy * dy) || i;
+                let force = (Math.random() * 20) + 6; // Empuje hiper-rápido de partículas
+                
+                p.velocity.x = (dx / dist) * force;
+                p.velocity.y = (dy / dist) * force;
+                p.isWhite = false; // Recuperan sus colores encendidos originales
+                p.size *= 1.5; // Crecen de tamaño al estallar
+            }
+
+            p.currentX += p.velocity.x;
+            p.currentY += p.velocity.y;
+            
+            p.velocity.x *= 0.97;
+            p.velocity.y *= 0.97;
+
+            finalX = p.currentX;
+            finalY = p.currentY;
+            alpha = Math.max(0, alpha - 0.003); // Desvanecimiento estelar periférico
+        }
+
+        // Dibujado de las partículas estelares
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(finalX, finalY, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.isWhite ? '#ffffff' : p.color;
+        
+        // Brillo exterior neón duplicado para máximo contraste cromático
+        ctx.shadowBlur = p.size * 6;
+        ctx.shadowColor = p.color;
+        
+        ctx.fill();
+        ctx.restore();
+    });
+
+    requestAnimationFrame(renderCosmos);
+}
+
+// Iniciar render dinámico continuo
+renderCosmos();
+
+musicBtn.onclick = () => { playMusic(); musicBtn.style.display = "none"; };
+</script>
+
+</body>
+</html>
